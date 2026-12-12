@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = ("verify", "check_filters", "check_gluing", "check_detectors", "check_saddle", "check_angular",
          "sources", "check_quadrature", "check_sine", "check_squeeze", "check_profile", "check_formal",
          "check_rigidity", "check_pulses", "check_angular_pair", "check_tilt",
-         "check_normal", "check_symbols", "check_paired")
+         "check_normal", "check_symbols", "check_paired", "check_histories")
 SNAPSHOTS = {"check_gluing": "gluing.txt", "check_detectors": "detectors.txt"}
 
 

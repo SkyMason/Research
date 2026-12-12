@@ -6,6 +6,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 ## Where to start
 
+* [Histories at fixed area](HISTORIES.md) gives a smooth classical preparation that cannot act within the chosen incoming Fock space under the source relations. A larger representation admitting these histories must accommodate uncountably many orthogonal states at the same area. The clock need not accept them.
 * [Two copies and the dimension test](PAIRED.md) gives a sharp leading rank cost for a small reading of the commuting two-copy probe. It constructs a fixed experiment with nonconvergent normalized probabilities on an infinite cut. A new weighted energy estimate holds without a mode cutoff.
 * [The weight of large classical readings](SYMBOLS.md) determines when a positive measurement can get its vacuum response from a low-reading region in a signed Weyl integral. It gives different thresholds for arbitrary rank and for bounded rank and identifies the Gaussian law relevant to finite-rank windows.
 * [When normalized probabilities force finite dimension](NORMALITY.md) gives one real family of bounded sources that tests convergence of incoming density matrices. One version handles simultaneous cut and mode limits. A separate two-sample bound requires additional control near zero.
