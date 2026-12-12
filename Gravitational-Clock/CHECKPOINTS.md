@@ -13,3 +13,10 @@
 * The [survival tests](notes/survival.md) give a different lower bound for spectral focusing. The short-interval probability proof allows arbitrary centered, independent Gaussian widths. Its conclusion and the norm estimate concern the reconstructed classical fields. The tests based on quantum currents require a further identity on the clock domain.
 * The two estimates cannot be combined by identifying the direct Weyl and spectral prescriptions. Equation (13) of the filter note shows how large the discrepancy must be if any incoming state survives.
 * [Exact rational controls](checks/check_filters.py) test the flux bound on noncommuting matrices, the angular determinant estimate and phase-space exponents. These controls check finite identities. They cannot establish the limiting theorems.
+
+## 03 · Boosts and the cost of finite rank · 12 December 2026 UTC
+
+* The [boost test](notes/gluing.md) gives a dyadic inequality for the bounded sine probes, preserving the order of compression. A countermodel gives both limiting Gaussian laws at two settings but loses the moments needed to differentiate the limit. For reflected probes the raw increment criterion is equivalent to compactness of the boost commutator.
+* [Sections 7–8](notes/gluing.md) show why positivity of (4.16) and the norm estimate (4.46) alone cannot supply the missing moment bound. The matrix paths and the finite Hilbert transform construction are operator controls. They do not obey the nonlinear reconstruction.
+* The [detector note](notes/detectors.md) proves that a nonzero finite-rank incoming window needs singular concentration of its finite-mode Weyl symbols. For canonical compressions of such a projection the Gaussian $L^2$ norms have exponential base at least $2/\sqrt3$ per pair. The vacuum projector attains that base. No symbol bound for the actual filter follows from its operator norm.
+* The [offline runner](checks/run_all.py) now replays the scripts and compares the gluing and detector examples with their reference output. The numerical comparisons allow one unit in the last printed decimal.

@@ -1,0 +1,14 @@
+target 0.021300153
+d  response   second_moment  dyadic_sum_15
+4 0.001720142 1.096813 0.002924
+16 0.019254536 4.166928 0.124993
+64 0.020427204 16.178191 0.269274
+256 0.021052882 64.177226 0.404453
+b 2 HS_squared/gap_squared 0.3431458 trace_norm/gap 2.3431458
+b 10 HS_squared/gap_squared 0.0505063 trace_norm/gap 10.0505063
+b 100 HS_squared/gap_squared 0.0050005 trace_norm/gap 100.0050005
+b 1000 HS_squared/gap_squared 0.0005000 trace_norm/gap 1000.0005000
+flux gap -409/10880 threshold 0.229836508
+d 0.1 log(d*abs(transform)) 1.11780
+d 0.01 log(d*abs(transform)) 15.41811
+d 0.001 log(d*abs(transform)) 158.65520

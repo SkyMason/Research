@@ -11,6 +11,8 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 * [What a surviving state requires](notes/survival.md) proves a nonlinear classical probability bound, an exact quantum flux bound and two conditional quantum tests using the transported sources.
 * [Spectator modes and the operator domain](notes/spectators.md) gives a conditional proof of the weak Weyl identity. Under explicit hypotheses, one Gaussian tests the whole incoming domain. A positive extension with a single low state demonstrates why testing a dense family of form values can fail.
 * [The bare endpoint](notes/endpoint.md) gives a contradiction from one weak boundary identity. It includes an explicit model where the smeared interior fields converge on every fixed finite-label test but a rank-one clock window survives.
+* [Boost and gluing tests](notes/gluing.md) shows how to test the missing moment and closure hypotheses. One counterexample reproduces both limiting Gaussian measurement laws while rare outcomes carry divergent moments.
+* [What finite rank would cost in Weyl symbols](notes/detectors.md) quantifies the concentration a nonzero compact limit would require. It also gives a candidate compact source for testing normalized closure.
 * [Checkpoints](CHECKPOINTS.md) identify the assumptions still open and how to reproduce the checks.
 
 ## The two routes
@@ -26,8 +28,7 @@ For a fixed positive area, write $K_A$ for the incoming Fock space, $q$ for the 
 Python 3.10 or newer suffices. From this directory, run
 
 ```sh
-python3 checks/verify.py
-python3 checks/check_filters.py
+python3 checks/run_all.py
 ```
 
 The checks are finite controls on identities and counterexamples. Analytic proofs are given in the notes. To recheck the optional public catalog search against its pinned revision, run

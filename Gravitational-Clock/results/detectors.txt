@@ -1,0 +1,10 @@
+site 1 Gaussian second moment 1.138358241
+site 2 Gaussian second moment 1.229162483
+site 10 Gaussian second moment 1.324475066
+site 100 Gaussian second moment 1.333227148
+site 1000 Gaussian second moment 1.333332252
+pairs 1 vacuum L2 squared 1.333333333
+pairs 3 vacuum L2 squared 2.370370370
+pairs 9 vacuum L2 squared 13.318294975
+pairs 27 vacuum L2 squared 2362.358955472
+Exact site, vacuum, and cancellation checks passed.
