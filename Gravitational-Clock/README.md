@@ -8,6 +8,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 * [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made. The [extended review](PRIOR_CLAIMS.md) compares all four versions and examines twenty Zenodo files, including a rerun of the advertised Lean proof.
 * [The angular limit](ANGULAR.md) proves zero or infinite incoming rank for a specified class of limits, even with corner mixing. It also reduces one test of spectral escape to a calculation at a single angle.
+* [Testing survival with bounded data](CORNER.md) gives an exact integral test when the angular factors depend locally on the corner density. It also locates the first possible reading and gives sufficient conditions involving only terminal focusing.
 * [The ordered second velocity](DOMAIN.md) gives a single-angle zero-domain theorem for the two-polarization homogeneous radial model. A nested change of basis extends it to growing mode counts on a shrinking constant interval. The original nonconstant cosines still require a separate estimate.
 * [Direct Weyl filters of the classical clock](notes/clock-filter.md) proves operator-norm decay of smooth detectors and heat filters. Section 6 quantifies the correction needed for a nonempty quantum window.
 * [What a surviving state requires](notes/survival.md) proves a nonlinear classical probability bound, an exact quantum flux bound and two conditional quantum tests using the transported sources.

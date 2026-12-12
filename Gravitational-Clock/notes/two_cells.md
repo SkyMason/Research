@@ -167,7 +167,7 @@ $$
                      \le C e^B|p| .
 $$
 
-The constants may depend on the finite cutoff and the angle, and are independent of $B,p,q$. Along the segment from $(t,T-t)$ to $(0,T-t)$, (A.46) and isometric parallel transport give
+The constants may depend on the finite cutoff and the angle, and are independent of $B,p,q$. Write $T=1-\epsilon$. Along the segment from $(t,T-t)$ to $(0,T-t)$, (A.46) and isometric parallel transport give
 
 $$
   (\epsilon+t)|\partial_l Z(0,T-t)|_g
