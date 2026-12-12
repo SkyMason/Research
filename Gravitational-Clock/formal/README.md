@@ -1,6 +1,6 @@
 # Machine-checked implications for clock windows
 
-The two files prove independent sufficient conditions for excluding positive finite dimension. The first treats a local symmetry of the incoming clock form. [The second](#the-area-tilt) treats a bounded change of the angular distribution of area on a potentially larger space.
+Four files check implications about the proposed clock and its inputs. The first treats a local symmetry of the incoming clock form. [The second](#the-area-tilt) treats a bounded change of the angular distribution of area on a potentially larger space. [Two more files](#shifts-and-columns) treat unitary source relations and the existence of individual operator outputs.
 
 ## The incoming clock
 
@@ -74,10 +74,24 @@ For the trial result also use $\int\sqrt t\,d\mu_v=1-\operatorname{Re}\langle Tv
 * `Weight` takes $0\le g\le1$ almost everywhere and requires each level set to be null. For the written proof divide $g$ by $M=e^{|c|}$, $Z$ by $M$ and $Z_2$ by $M^2$. This preserves (D4) with the inverse square root scaled accordingly.
 * `Column.moments_force_zero` proves that graph pairs $(v_k,g(y)^k B_y v_0)$ for all $k\ge0$ almost everywhere imply $v_0=0$. It builds the polynomials $(1-(s-r)^2)^n$ recursively. Dominated convergence gives the norm limit for each $r\in[0,1]$. At a graph point take $r=g(y)$ and use closedness.
 * `Moments` assumes measurability, the three weak moment identities of orders $0,1,2$, a symmetric bounded factor $B$ commuting with $Z$ with $B^2 Z=I$, and the translation identity $S Z S^*=B Z_2 B$ for a unitary $S$. Take $B=Z^{-1/2}$ in the application. This factor differs from the point operators $B_y$.
-* `Moments.factored` verifies the integrability and weak factorization of the difference (D5). `Tilt.no_eigenvector` uses just this factored formulation and injectivity of the factor. Starting with $Sx=z x$ it uses $v_k=B Z^k x$ in the graph argument. `Moments.no_eigenvector` gives the result for the original bounded comparison.
+* `Moments.factored` checks integrability and factors (D5) weakly. `Tilt.no_eigenvector` uses just this factored formulation and injectivity of the factor. Starting with $Sx=z x$ it uses $v_k=B Z^k x$ in the graph argument. `Moments.no_eigenvector` gives the result for the original bounded comparison.
 * `Tilt.infinite_if_nonzero` and `Moments.infinite_if_nonzero` assume $S R=R T$ with $R$ unitary and $T$ bounded, and a $T$-invariant complex subspace containing a nonzero vector. They exclude finite dimension of this subspace. No invariance under $R$ is assumed.
 
 The formal proof takes the stated operator identities as hypotheses. It does not derive the canonical shear from the source algebra, prove existence of any accepted state, or cover the separate absolute continuity and overlap estimates.
+
+## Shifts and columns
+
+[ShiftWindows.lean](ShiftWindows.lean) uses the namespace `GravitationalClock.Shifts`. Its application to the source algebra is in [the small-shift test](../notes/small_shifts.md).
+
+* `separated` assumes unitary shifts converging to identity on two input vectors, with two bounded operations covariant up to scalar factors on those inputs. If the conjugate of the first factor times the second differs from one, the outputs are orthogonal. `vanishes` gives zero for an operation with a nontrivial factor when convergence and covariance hold on the whole space.
+* `countable_visible` and `large_window` use Bessel's inequality and separability. An uncountable orthonormal family detected by countably many sets of tests requires a nonseparable set. `infinite_window` combines this with pairwise separation, allowing the sequence of shifts to depend on the pair. A single nonzero overlap for each family member with some vector at some threshold suffices. **Visibility is a hypothesis.** It can fail when the clock domain is nondense.
+
+[ColumnTest.lean](ColumnTest.lean) uses the namespace `GravitationalClock.Column`. For an application see [the continuum test](../notes/parity_continuum.md).
+
+* `harmonic_blocks` and `no_column` exclude a vector with squared amplitudes on orthonormal tests eventually bounded below by $c/(2n+1)$ with $c>0$. The proof uses disjoint blocks of the harmonic sum and Bessel's inequality.
+* `no_reflected_columns` applies the test to $u-R^{-1}v$ with $R$ unitary. In the application $u$ and $v$ would be the outputs of one smeared velocity on two inputs related by reflection. `no_odd_row` specializes to $v=a u$. `no_constant_row` covers constant nonvanishing lower bounds, including two-particle tests.
+
+The formal theorems neither construct admissible shifts nor identify the continuum matrices with the finite Weyl calculations. Those are separate analytic questions.
 
 ## Replay
 
@@ -88,9 +102,9 @@ project="$PWD"
 work="$(mktemp -d)"
 git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$work/mathlib4"
 cd "$work/mathlib4"
-lake exe cache get $(awk '/^import / {print $2}' "$project/formal/CornerSymmetry.lean" "$project/formal/AreaTilt.lean" | sort -u)
+lake exe cache get $(awk '/^import / {print $2}' "$project"/formal/*.lean | sort -u)
 cd "$project"
 python3 -I checks/check_formal.py --mathlib "$work/mathlib4"
 ```
 
-The last command checks revisions, invokes `lake env lean -DwarningAsError=true` and compares the [seven corner reports](../results/lean-corner.txt) and [six tilt reports](../results/lean-tilt.txt). The reported axioms are propositional extensionality, classical choice and quotient soundness. The ordinary offline suite only verifies the source digests and recorded reports. It does not rerun the compiler.
+The last command checks revisions, invokes `lake env lean -DwarningAsError=true` and compares the [seven corner reports](../results/lean-corner.txt), [six tilt reports](../results/lean-tilt.txt), [five shift reports](../results/lean-shifts.txt) and [five column reports](../results/lean-columns.txt). The reported axioms are propositional extensionality, classical choice and quotient soundness. The ordinary offline suite only verifies the source digests and recorded reports. It does not rerun the compiler.

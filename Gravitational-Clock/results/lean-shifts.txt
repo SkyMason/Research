@@ -1,0 +1,5 @@
+'GravitationalClock.Shifts.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Shifts.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Shifts.countable_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Shifts.large_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Shifts.infinite_window' depends on axioms: [propext, Classical.choice, Quot.sound]

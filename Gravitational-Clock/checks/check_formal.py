@@ -1,4 +1,4 @@
-"""Verify the pinned Lean sources and logs. --mathlib also replays both proofs."""
+"""Verify the pinned Lean sources and logs. --mathlib also replays the proofs."""
 
 from __future__ import annotations
 
@@ -22,11 +22,23 @@ TILT = (
     "AreaTilt.Tilt.infinite_if_nonzero", "AreaTilt.Moments.factored",
     "AreaTilt.Moments.no_eigenvector", "AreaTilt.Moments.infinite_if_nonzero",
 )
+SHIFTS = (
+    "Shifts.separated", "Shifts.vanishes", "Shifts.countable_visible",
+    "Shifts.large_window", "Shifts.infinite_window",
+)
+COLUMNS = (
+    "Column.harmonic_blocks", "Column.no_column", "Column.no_reflected_columns",
+    "Column.no_odd_row", "Column.no_constant_row",
+)
 PROOFS = (
     ("CornerSymmetry.lean", "lean-corner.txt",
      "b6be3937b0b96012c962e2d014b2b24122a8279077fc978aed9768b28fa72daf", CORNER),
     ("AreaTilt.lean", "lean-tilt.txt",
      "9b0f8a65824acb90ac4ab023bda5f09d7ddb767d10f84547172da5292cae5abf", TILT),
+    ("ShiftWindows.lean", "lean-shifts.txt",
+     "b0957f2babc091f5a083c7ad06559b0881ff855c078f69ba04460d688158a0aa", SHIFTS),
+    ("ColumnTest.lean", "lean-columns.txt",
+     "b79994036cd20e3d9a90db8ec6cb5488042a20a85a24aae5fbe77901236f89e7", COLUMNS),
 )
 
 
@@ -50,7 +62,7 @@ def verify(mathlib: Path | None) -> None:
                 f"Unexpected recorded axiom report for {source}")
         replay.append((proof, lines))
     if mathlib is None:
-        print("PASS  Both Lean source digests and recorded axiom reports (no compiler invoked)")
+        print(f"PASS  {len(PROOFS)} Lean source digests and recorded axiom reports (no compiler invoked)")
         return
 
     def run(*args: str) -> str:
