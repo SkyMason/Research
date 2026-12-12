@@ -6,6 +6,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 ## Where to start
 
+* [Two angular pulses and the rank question](ANGULAR_PAIR.md) give a uniform test on the full represented space. Every nonzero finite-dimensional space in the ordinary oscillator loses more than 8.25% of its uniform mixture under at least one pulse. The required transfers to the gravitational state are stated separately.
 * [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made. The [extended review](PRIOR_CLAIMS.md) compares all four versions and examines twenty Zenodo files, including a rerun of the advertised Lean proof.
 * [The Lean proof](formal/README.md) checks a conditional equivalence. Under a local operator test and standard variational and spectral data, all finite incoming windows have finite dimension precisely when the form domain is trivial.
 * [Two probability tests](PULSES.md) give a criterion on the whole GNS space using a single radiation mode and an exact formula for the probability lost as the focusing cap rises. A two-area example tests the scope of source matching.
