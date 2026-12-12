@@ -1,0 +1,7 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+def CausalDiamond.CausalDiamondBound : Nat → Nat → Nat → Nat → Nat → Prop :=
+fun lP2 kB A dimH B => dimH ≤ 2 ^ B ∧ 4 * lP2 * B ≤ kB * A
+CausalDiamond.causal_diamond_tensor_bound (lP2 kB A₁ A₂ A dimH₁ dimH₂ B₁ B₂ : Nat)
+  (h₁ : CausalDiamond.CausalDiamondBound lP2 kB A₁ dimH₁ B₁) (h₂ : CausalDiamond.CausalDiamondBound lP2 kB A₂ dimH₂ B₂)
+  (h_area : A ≥ A₁ + A₂) : CausalDiamond.CausalDiamondBound lP2 kB A (dimH₁ * dimH₂) (B₁ + B₂)
+'CausalDiamond.causal_diamond_tensor_bound' depends on axioms: [propext]

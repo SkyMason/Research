@@ -1,5 +1,7 @@
 # Prior work and what it settles
 
+See also [the equation crosswalk and extended review](PRIOR_CLAIMS.md) for 20 Zenodo files, the Lean rerun, two corrected domain arguments and [the source manifest](results/sources.json).
+
 ## Source
 
 V. Chandrasekaran, [arXiv:2611.34924v4](https://arxiv.org/abs/2611.34924v4), version stamp 9 December 2026. PDF SHA-256 at review time was `f2f0cc151d360c542f4792d46c79007e699aee1cbcea26e7e4cbb75a1757c919`. Page numbers below refer to this version. Earlier papers can use different equation numbers.

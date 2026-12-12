@@ -1,0 +1,212 @@
+[
+  {
+    "id": "2611.34924v1",
+    "file": "2611.34924v1.pdf",
+    "url": "https://arxiv.org/pdf/2611.34924v1",
+    "size": 1979526,
+    "sha256": "d17caccbee57cfbee6fc2eeed2e5a53467c9401be979fd2952aa2bf92d5443af"
+  },
+  {
+    "id": "2611.34924v2",
+    "file": "2611.34924v2.pdf",
+    "url": "https://arxiv.org/pdf/2611.34924v2",
+    "size": 2205901,
+    "sha256": "ff2372d9715a2dbca6931dde451536e5244974763c16e317ea05d122bbd6606b"
+  },
+  {
+    "id": "2611.34924v3",
+    "file": "2611.34924v3.pdf",
+    "url": "https://arxiv.org/pdf/2611.34924v3",
+    "size": 2286192,
+    "sha256": "653b134dbe2207d98186a35152bac7cb935c419105a494d6e42f234817466371"
+  },
+  {
+    "id": "2611.34924v4",
+    "file": "2611.34924v4.pdf",
+    "url": "https://arxiv.org/pdf/2611.34924v4",
+    "size": 2298880,
+    "sha256": "f2f0cc151d360c542f4792d46c79007e699aee1cbcea26e7e4cbb75a1757c919"
+  },
+  {
+    "id": "2611.36695v1",
+    "file": "2611.36695.pdf",
+    "url": "https://arxiv.org/pdf/2611.36695v1",
+    "size": 322207,
+    "sha256": "5fe5a271e9b413fe2588f915ef6b6503ffd427fa9307cbd8ebee852d515760f6"
+  },
+  {
+    "id": "2611.40520v1",
+    "file": "2611.40520.pdf",
+    "url": "https://arxiv.org/pdf/2611.40520v1",
+    "size": 340909,
+    "sha256": "d38660a84e609e8daf9251d50dad8987ec7756b665780204585dcfaea9506694"
+  },
+  {
+    "id": "2612.07567v1",
+    "file": "2612.07567.pdf",
+    "url": "https://arxiv.org/pdf/2612.07567v1",
+    "size": 1354458,
+    "sha256": "30e8122f81a88c0a0e2425d10f043d07d28d24bbcbac0c75a0fcd6f42b2bc02d"
+  },
+  {
+    "id": "2612.15375v1",
+    "file": "2612.15375.pdf",
+    "url": "https://arxiv.org/pdf/2612.15375v1",
+    "size": 1012864,
+    "sha256": "c57bb94f68355a6e7b1f4b4454c5e1a2b1fb93e5aabbf26e3adfa98ffe52aaeb"
+  },
+  {
+    "id": "10.5281/zenodo.24563185",
+    "file": "zenodo/24563185.pdf",
+    "url": "https://zenodo.org/api/records/24563185/files/null-cone-clock-uv-obstructions-0.1.0-candidate.pdf/content",
+    "size": 814017,
+    "sha256": "05da42324eeb69718f846dc0ddfb21c6ae8707197448dbe816342b2c1b589e68"
+  },
+  {
+    "id": "10.5281/zenodo.24571102",
+    "file": "zenodo/24571102.pdf",
+    "url": "https://zenodo.org/api/records/24571102/files/sy39.pdf/content",
+    "size": 260622,
+    "sha256": "9ec0e5848444bb8a26d889eed9c719fdcfbb382b0b0d66586612e61c9e1dbbd1"
+  },
+  {
+    "id": "10.5281/zenodo.24572327",
+    "file": "zenodo/24572327.pdf",
+    "url": "https://zenodo.org/api/records/24572327/files/CCA_v0.1.pdf/content",
+    "size": 400654,
+    "sha256": "b1d71c4656ed2ed154fa8d090f9bcefb444e54def6b8e52b3d2ba05c9c8b9e90"
+  },
+  {
+    "id": "10.5281/zenodo.24572346",
+    "file": "zenodo/24572346.pdf",
+    "url": "https://zenodo.org/api/records/24572346/files/Null_Cone_Gravity_Convergence_Note_v1.pdf/content",
+    "size": 109370,
+    "sha256": "2045d31161e431ec2d5d7506bbd3866fbd8fa01b06970fd35b0897010f9d8b7c"
+  },
+  {
+    "id": "10.5281/zenodo.24577549",
+    "file": "zenodo/24577549.zip",
+    "url": "https://zenodo.org/api/records/24577549/files/vixhal-baraiya/null-clock-obstruction-v1.0.zip/content",
+    "size": 13600,
+    "sha256": "06f04eeaaf7d5f2431fca0279e8b45fdf3c30080ac1cc127b45f0772d44ac2f3",
+    "member": "vixhal-baraiya-null-clock-obstruction-b0aca15/PROOF.md",
+    "member_sha256": "0e1f496e675b8194d07ab6ecec0ef0a63e82dcf3c787c6f2e47b72a507b2362d"
+  },
+  {
+    "id": "10.5281/zenodo.24618332",
+    "file": "zenodo/24618332.pdf",
+    "url": "https://zenodo.org/api/records/24618332/files/Finite_Closure.pdf/content",
+    "size": 439988,
+    "sha256": "8c0cd42927d22237ef3488b6f33de9a421496e4d32f831580711c4d9e7c6f773"
+  },
+  {
+    "id": "10.5281/zenodo.24623682",
+    "file": "zenodo/24623682.pdf",
+    "url": "https://zenodo.org/api/records/24623682/files/EV424_Chandra_Reverification_EN_v1_1.pdf/content",
+    "size": 463594,
+    "sha256": "6cb2fbe151680cc82b4c09477aa52e6864e8818ab549068247b413bdbfe24bfb"
+  },
+  {
+    "id": "10.5281/zenodo.24644570",
+    "file": "zenodo/24644570.pdf",
+    "url": "https://zenodo.org/api/records/24644570/files/ARR-2026-6H3EBH0NN99BJTTE-v1.pdf/content",
+    "size": 1546138,
+    "sha256": "5d220b3c5631f564ff0bca051e9dbf9c137776de08acbb0f31881e66566d2eb0"
+  },
+  {
+    "id": "10.5281/zenodo.24653684",
+    "file": "zenodo/24653684.pdf",
+    "url": "https://zenodo.org/api/records/24653684/files/null_cone_clock_hardy_obstruction.pdf/content",
+    "size": 199245,
+    "sha256": "296b10e98c708d2668afbd2a123e5cea12afa0828e9cba91bdb4e9aa64c12374"
+  },
+  {
+    "id": "10.5281/zenodo.24706813",
+    "file": "zenodo/24706813.pdf",
+    "url": "https://zenodo.org/api/records/24706813/files/causal-diamond-response.pdf/content",
+    "size": 315619,
+    "sha256": "b014c4f12dc40cc68f4b43c45c0ea0dae0a2f3996b7c16aa17bee9a0709a8b85"
+  },
+  {
+    "id": "10.5281/zenodo.24733337",
+    "file": "zenodo/24733337.pdf",
+    "url": "https://zenodo.org/api/records/24733337/files/Manuscript_radial_clock_V4.4_EN_Tomas_M_Romero_corrected.pdf/content",
+    "size": 1024592,
+    "sha256": "3bf7499ce490f3449a43c1eaf867d6145a82a07960192a1ff2b5d10c827f7ab1"
+  },
+  {
+    "id": "10.5281/zenodo.24734093",
+    "file": "zenodo/24734093.zip",
+    "url": "https://zenodo.org/api/records/24734093/files/hamamh66/null-cone-graviton-mode-counting-v1.0.0.zip/content",
+    "size": 39288,
+    "sha256": "73e9810edcaf8086a4152688cd517fa8807703661affd8d8b356e6f8e155d59f",
+    "member": "hamamh66-null-cone-graviton-mode-counting-ce80e40/README.md",
+    "member_sha256": "12f66a7078fd651d627b92e462344c0cd43bab8f8fa5529cb30b9d582c436696"
+  },
+  {
+    "id": "10.5281/zenodo.24737872",
+    "file": "zenodo/24737872.zip",
+    "url": "https://zenodo.org/api/records/24737872/files/hamamh66/null-cone-zero-point-obstruction-v1.0.0.zip/content",
+    "size": 131895,
+    "sha256": "40dd3d86d0c0f76bf64f661b0f8e3aacf1256252d925ff96dc59f73491cf284b",
+    "member": "hamamh66-null-cone-zero-point-obstruction-80397e7/README.md",
+    "member_sha256": "7a8d33c4c2930b9486bd0e9cbac6633e7ef348292dff5df8224ba5984b42011c"
+  },
+  {
+    "id": "10.5281/zenodo.24864794",
+    "file": "zenodo/24864794.pdf",
+    "url": "https://zenodo.org/api/records/24864794/files/effectiveopticalgeometrynullconev21%20(2).pdf/content",
+    "size": 288354,
+    "sha256": "efff8b97b854d0866ffdfa6cf7e2f9c562a8af6fa8ad34f37fcef42c07228875"
+  },
+  {
+    "id": "10.5281/zenodo.24865881",
+    "file": "zenodo/24865881.zip",
+    "url": "https://zenodo.org/api/records/24865881/files/mik-tf/null-cone-affine-length-v1.1.4.zip/content",
+    "size": 534855,
+    "sha256": "1099036c4aff0b2b56d3de37d7d83b841bf182200f5e16f10c8aa8df585cad64",
+    "member": "mik-tf-null-cone-affine-length-b7d8443/paper.md",
+    "member_sha256": "053bffdbf472676a8cf38fb1149b576a96ca14c3207088c3352afd6c50bbd118"
+  },
+  {
+    "id": "10.5281/zenodo.24882013",
+    "file": "zenodo/24882013.zip",
+    "url": "https://zenodo.org/api/records/24882013/files/mik-tf/null-cone-clock-ordering-v1.2.3.zip/content",
+    "size": 596933,
+    "sha256": "93c8f516960f155f267581280a737de11202d0ff60e054a717bf6141c8eacfc8",
+    "member": "mik-tf-null-cone-clock-ordering-cbd50a3/paper.md",
+    "member_sha256": "5427a26754bfb997811c7aa7466cdf8304eb42c5c331df22c22a2c00072fa056"
+  },
+  {
+    "id": "10.5281/zenodo.24890886",
+    "file": "zenodo/24890886.pdf",
+    "url": "https://zenodo.org/api/records/24890886/files/20261206_abelest_NankaQuantumGravity-1_Limits_of_Control_in_Finite_Causal_Diamonds_EN_v1.pdf/content",
+    "size": 113838,
+    "sha256": "67c0a75f1035aa74d782ae64c99d60a6d5f78be5a20d4dc9d67712b53bba1627"
+  },
+  {
+    "id": "10.5281/zenodo.24905601",
+    "file": "zenodo/24905601.pdf",
+    "url": "https://zenodo.org/api/records/24905601/files/20261207_abelest_NankaQuantumGravity-2_Diagonalization_of_the_Null_Cone_Radiation_Cost_EN_v1.pdf/content",
+    "size": 103538,
+    "sha256": "964b212ec095bf0c0d2e8d2e5ed1eb185c2444dc489bd1239761a23873fe891e"
+  },
+  {
+    "id": "10.5281/zenodo.24957502",
+    "file": "zenodo/24957502.zip",
+    "url": "https://zenodo.org/api/records/24957502/files/flakeman/causal-diamond-quantization-v1.0.0.zip/content",
+    "size": 139287,
+    "sha256": "358c61389ba18b47a1339e6f5596a646a3d5c314f0d97fb0f5f059d69e3fc899",
+    "member": "flakeman-causal-diamond-quantization-82ab999/CausalDiamond/Proof.lean",
+    "member_sha256": "7af97ebb051e906d60c00fb0444438b1bc82ff4a2598f4761e8c3214f058de77"
+  },
+  {
+    "id": "10.5281/zenodo.24962199",
+    "file": "zenodo/24962199.zip",
+    "url": "https://zenodo.org/api/records/24962199/files/mik-tf/anti-wick-clock-bound-v1.0.1.zip/content",
+    "size": 206123,
+    "sha256": "0fc3c0a94e5d96ba524d7574fdae73e25a2d5e982113fe0b3288b915f79f0a17",
+    "member": "mik-tf-anti-wick-clock-bound-11a751a/paper.md",
+    "member_sha256": "1d743715c30b62f42239b7239dfbce1f1ce64b40c364de4f63d9e7081400d3df"
+  }
+]
