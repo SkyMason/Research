@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = ("verify", "check_filters", "check_gluing", "check_detectors", "check_saddle", "check_angular",
-         "sources", "check_quadrature", "check_sine", "check_squeeze", "check_profile")
+         "sources", "check_quadrature", "check_sine", "check_squeeze", "check_profile", "check_formal")
 SNAPSHOTS = {"check_gluing": "gluing.txt", "check_detectors": "detectors.txt"}
 
 

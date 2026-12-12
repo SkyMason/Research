@@ -49,3 +49,9 @@
 * [One dipole derivative](notes/corner_regular.md), [averaged phase correlations](notes/dipole_criterion.md) and [finite comparisons between ordinary cutoffs](notes/squeeze_transfer.md) give independent sufficient conditions under stated hypotheses. The last note also gives a noncommuting example testing passage from terminal to earlier bounds.
 * [Finite controls](checks/check_profile.py) test the axial identities by quadrature and the two-value and cap examples by rational arithmetic. The [squeeze controls](checks/check_squeeze.py) test shifts, spectral laws, graph elimination, projections and a heavy tail. The notation $T=1-\epsilon$ in §5 of the two-cell note is now explicit.
 * None of these tests has yet been verified for the full spectral factors of the nonlinear theory. A strong limit of zero on the incoming representation would leave other GNS vectors to examine.
+
+## 08 · Formal verification of the symmetry obstruction · 12 December 2026 UTC
+
+* [The Lean source](formal/CornerSymmetry.lean) proves commutation from dense local tests, propagates it through the integrated variational identity and excludes positive finite incoming rank under the scalar spectral hypotheses. One unit vector of cost at most $L>0$ suffices even if equality holds. The last theorem allows the form domain to be nondense.
+* [The guide](formal/README.md) separates the checked statements from the specialization using the spectral theorem and (C.14). A genuine realization of (4.16), the symmetry identity for that realization and a nonzero vector of finite cost are still needed for this route to a counterexample.
+* Lean and mathlib 4.36.0 reproduced all [seven axiom reports](results/lean-corner.txt) with warnings treated as errors. The [replay script](checks/check_formal.py) has an offline digest check and an optional compiler run.

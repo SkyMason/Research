@@ -1,0 +1,7 @@
+'GravitationalClock.infinite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Rows.Tests.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.infinite_integrated_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.Rows.Resolves.trial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.infinite_of_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.infinite_above_some_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.finite_iff_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -7,6 +7,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 ## Where to start
 
 * [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made. The [extended review](PRIOR_CLAIMS.md) compares all four versions and examines twenty Zenodo files, including a rerun of the advertised Lean proof.
+* [The Lean proof](formal/README.md) checks a conditional equivalence. Under a local operator test and standard variational and spectral data, all finite incoming windows have finite dimension precisely when the form domain is trivial.
 * [The angular limit](ANGULAR.md) proves zero or infinite incoming rank for a specified class of limits, even with corner mixing. It also reduces one test of spectral escape to a calculation at a single angle.
 * [Testing survival with bounded data](CORNER.md) gives an exact integral test when the angular factors depend locally on the corner density. It also locates the first possible reading and gives sufficient conditions involving only terminal focusing.
 * [The ordered second velocity](DOMAIN.md) gives a single-angle zero-domain theorem for the two-polarization homogeneous radial model. A nested change of basis extends it to growing mode counts on a shrinking constant interval. The original nonconstant cosines still require a separate estimate.
@@ -34,7 +35,7 @@ Python 3.10 or newer suffices. From this directory, run
 python3 checks/run_all.py
 ```
 
-The checks are finite controls on identities and counterexamples. Analytic proofs are given in the notes. To recheck the optional public catalog search against its pinned revision, run
+The checks include finite controls on identities and counterexamples. For the [Lean replay](formal/README.md#replay) use the additional compiler command there. Analytic proofs are given in the notes. To recheck the optional public catalog search against its pinned revision, run
 
 ```sh
 python3 checks/scan_catalog.py --fetch > /tmp/gravitational-clock-catalog.json
