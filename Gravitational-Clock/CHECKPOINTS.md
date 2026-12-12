@@ -20,3 +20,10 @@
 * [Sections 7–8](notes/gluing.md) show why positivity of (4.16) and the norm estimate (4.46) alone cannot supply the missing moment bound. The matrix paths and the finite Hilbert transform construction are operator controls. They do not obey the nonlinear reconstruction.
 * The [detector note](notes/detectors.md) proves that a nonzero finite-rank incoming window needs singular concentration of its finite-mode Weyl symbols. For canonical compressions of such a projection the Gaussian $L^2$ norms have exponential base at least $2/\sqrt3$ per pair. The vacuum projector attains that base. No symbol bound for the actual filter follows from its operator norm.
 * The [offline runner](checks/run_all.py) now replays the scripts and compares the gluing and detector examples with their reference output. The numerical comparisons allow one unit in the last printed decimal.
+
+## 04 · The ordered second velocity · 12 December 2026 UTC
+
+* The [proof guide](DOMAIN.md) maps the two derivations and their common dependencies. The stronger result excludes every nonzero input at a single angle in the homogeneous radiative model when $t(v_0)\gamma>3.54$. Only the weak second product is needed. This is a domain obstruction within an exact finite reduction.
+* [Weak limits of the squared components](notes/dual_column.md) provide strong escape of bounded incoming windows under explicit clipping of the factors and removal of the focusing cap at fixed qualifying mode count. The argument does not exchange those limits with an arbitrary growth of mode count.
+* [Nested modes](notes/nested_plateau.md) demonstrate the same obstruction for a fixed smooth orthonormal basis, implementably close to the original one and constant near the endpoint at every finite cutoff. Analyticity prevents literal use of this step for the ordinary nonconstant cosines.
+* [Exact arithmetic checks](checks/check_saddle.py) cover the sign counterexample, grid and ray constants, Bernstein coefficients, Legendre recurrences and mode exponents. They verify arithmetic in the proofs. They cannot check the operator limits numerically.

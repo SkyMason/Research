@@ -8,7 +8,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SUITE = ("verify", "check_filters", "check_gluing", "check_detectors")
+SUITE = ("verify", "check_filters", "check_gluing", "check_detectors", "check_saddle")
 SNAPSHOTS = {"check_gluing": "gluing.txt", "check_detectors": "detectors.txt"}
 
 
