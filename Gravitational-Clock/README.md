@@ -6,6 +6,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 ## Where to start
 
+* [Two copies and the dimension test](PAIRED.md) gives a sharp leading rank cost for a small reading of the commuting two-copy probe. It constructs a fixed experiment with nonconvergent normalized probabilities on an infinite cut. A new weighted energy estimate holds without a mode cutoff.
 * [The weight of large classical readings](SYMBOLS.md) determines when a positive measurement can get its vacuum response from a low-reading region in a signed Weyl integral. It gives different thresholds for arbitrary rank and for bounded rank and identifies the Gaussian law relevant to finite-rank windows.
 * [When normalized probabilities force finite dimension](NORMALITY.md) gives one real family of bounded sources that tests convergence of incoming density matrices. One version handles simultaneous cut and mode limits. A separate two-sample bound requires additional control near zero.
 * [A bounded area test](AREA_TILT.md) uses a change of the angular distribution of area to exclude positive finite dimension under explicit operator hypotheses. The argument also works for noncommuting densities. Finitely many raw moment identities can all pass while the required normalized identity fails.
