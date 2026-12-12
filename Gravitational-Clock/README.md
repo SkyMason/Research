@@ -1,0 +1,43 @@
+# The gravitational clock and the dimension of a causal diamond
+
+**Status: open in this investigation.** The target is [equation (5.48c), page 53, arXiv:2611.34924v4](https://arxiv.org/pdf/2611.34924v4#page=53). For a fixed diamond, fixed $G_N,\hbar>0$ and $0<\epsilon<1$, is the Hilbert space selected by the clock finite-dimensional?
+
+A nonzero finite-dimensional sector must meet two different tests. A clock that rejects every vector has dimension zero. A symmetry that replicates one accepted vector into infinitely many only gives a counterexample once that vector exists.
+
+## Where to start
+
+* [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made.
+* [Spectator modes and the operator domain](notes/spectators.md) gives a conditional proof of the weak Weyl identity. Under explicit hypotheses, one Gaussian tests the whole incoming domain. A positive extension with a single low state demonstrates why testing a dense family of form values can fail.
+* [The bare endpoint](notes/endpoint.md) gives a contradiction from one weak boundary identity. It includes an explicit model where the smeared interior fields converge on every fixed finite-label test but a rank-one clock window survives.
+* [Checkpoints](CHECKPOINTS.md) identify the assumptions still open and how to reproduce the checks.
+
+## The two routes
+
+For a fixed positive area, write $K_A$ for the incoming Fock space, $q$ for the uncapped form (5.5) and $M=\overline{D(q)}$. The spectral projections of its clock on $M$ extend by zero on $M^\perp$ as in (C.14).
+
+**To disprove finiteness**, it suffices to produce infinitely many accepted incoming states at one fixed area that remain orthogonal via (5.6). For example, multiplication by $C=\cos h$ for one nonconstant real log-area mode has no eigenvectors. If $P_\ell$ commutes with $C$, a finite-dimensional nonzero range would have an eigenvector. The hard parts are commutation for the realized domain and survival at a finite threshold. A classical symbol omitting a momentum does not alone identify the self-adjoint extension.
+
+**To prove finiteness**, one must control the full $H_D=P_D H_\omega$. The area bound $0\le\widehat A\le 4\pi\ell^2/(1-\epsilon)^2$ implies the closed weight is bounded below. A proof that the identity closure has finite trace would suffice. Deriving it from composition of amplitudes with fixed external vectors is the disputed step. Proving an incoming window empty would still require analyzing the rest of $H_\omega$.
+
+## Reproduce
+
+Python 3.10 or newer suffices. From this directory, run
+
+```sh
+python3 checks/verify.py
+```
+
+The checks are finite controls on identities and counterexamples. Analytic proofs are given in the notes. To recheck the optional public catalog search against its pinned revision, run
+
+```sh
+python3 checks/scan_catalog.py --fetch > /tmp/gravitational-clock-catalog.json
+diff -u results/catalog.json /tmp/gravitational-clock-catalog.json
+```
+
+## Open tasks for researchers
+
+1. Construct the positive self-adjoint focusing family of (4.16) on the modes in §4.4. Verify the mixed matrix elements in the spectator test or identify the first failed identity, including its domain.
+2. At fixed coupling, give a finite-cost trial vector for (5.5) or show the domain is trivial. State how the continuum limit is taken and whether the same cutoff is used in the source amplitudes.
+3. Derive a convergence law for the closed amplitude in (5.47) with the same bounded probes, without invoking (E.17) or assuming a finite identity closure.
+
+[Contributions and disproof attempts](../CONTRIBUTING.md) are welcome.
