@@ -27,3 +27,10 @@
 * [Weak limits of the squared components](notes/dual_column.md) provide strong escape of bounded incoming windows under explicit clipping of the factors and removal of the focusing cap at fixed qualifying mode count. The argument does not exchange those limits with an arbitrary growth of mode count.
 * [Nested modes](notes/nested_plateau.md) demonstrate the same obstruction for a fixed smooth orthonormal basis, implementably close to the original one and constant near the endpoint at every finite cutoff. Analyticity prevents literal use of this step for the ordinary nonconstant cosines.
 * [Exact arithmetic checks](checks/check_saddle.py) cover the sign counterexample, grid and ray constants, Bernstein coefficients, Legendre recurrences and mode exponents. They verify arithmetic in the proofs. They cannot check the operator limits numerically.
+
+## 05 · Angular integrals and spectral windows · 12 December 2026 UTC
+
+* [The angular guide](ANGULAR.md) states the precise limit hypotheses. The [product theorem](notes/angular_products.md) controls fixed-cap resolvents even with noncommuting corners. The [rate estimate](notes/angular_rate.md) allows growing caps. These are conditional zero-or-infinite rank theorems.
+* At fixed corner data, [the angular average estimate](notes/angular_average.md) reduces the resolvent to the capped quantum mean on moving particle sectors. The admissible cap scale there is sharp for this class. [A separate example](notes/form_gap.md) tests simultaneous convergence of every cap and distinguishes two proposed ways to identify the limit.
+* [The one-angle variational test](notes/angular_domain.md) retains the entire occupation tail. In (18) the near-origin subtraction is exact and the remaining difficulty is the large-radius oscillatory integral. A finite-level minimum alone is an upper estimate on the corresponding lower test.
+* [Rational controls](checks/check_angular.py) verify the finite identities. The existence of the nonlinear fields, identification with the prescribed capped family, survival at a finite reading and control of the full GNS space remain open.
