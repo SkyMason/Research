@@ -8,6 +8,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 * [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made. The [extended review](PRIOR_CLAIMS.md) compares all four versions and examines twenty Zenodo files, including a rerun of the advertised Lean proof.
 * [The Lean proof](formal/README.md) checks a conditional equivalence. Under a local operator test and standard variational and spectral data, all finite incoming windows have finite dimension precisely when the form domain is trivial.
+* [Two probability tests](PULSES.md) give a criterion on the whole GNS space using a single radiation mode and an exact formula for the probability lost as the focusing cap rises. A two-area example tests the scope of source matching.
 * [What integrated readings determine](RIGIDITY.md) proves rigidity of ordered operator paths and gives two further tests for an infinite window. A comparison symbol has ranks zero and infinity at one threshold in two different limits of the same angular basis.
 * [The angular limit](ANGULAR.md) proves zero or infinite incoming rank for a specified class of limits, even with corner mixing. It also reduces one test of spectral escape to a calculation at a single angle.
 * [Testing survival with bounded data](CORNER.md) gives an exact integral test when the angular factors depend locally on the corner density. It also locates the first possible reading and gives sufficient conditions involving only terminal focusing.
