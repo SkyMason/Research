@@ -1,0 +1,6 @@
+'GravitationalClock.AreaTilt.Column.moments_force_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.AreaTilt.Tilt.no_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.AreaTilt.Tilt.infinite_if_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.AreaTilt.Moments.factored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.AreaTilt.Moments.no_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GravitationalClock.AreaTilt.Moments.infinite_if_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]

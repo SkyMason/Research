@@ -1,4 +1,4 @@
-"""Verify the pinned Lean source and log. --mathlib also replays the proof."""
+"""Verify the pinned Lean sources and logs. --mathlib also replays both proofs."""
 
 from __future__ import annotations
 
@@ -9,16 +9,24 @@ import subprocess
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PROOF = ROOT / "formal" / "CornerSymmetry.lean"
-LOG = ROOT / "results" / "lean-corner.txt"
-SOURCE_SHA = "b6be3937b0b96012c962e2d014b2b24122a8279077fc978aed9768b28fa72daf"
 LEAN_REVISION = "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9"
 MATHLIB_REVISION = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 MANIFEST_SHA = "11887e45895bc6c521059db7957e78e9fd7aec1884e8c931db4a42be6c1af9b5"
-THEOREMS = (
+CORNER = (
     "infinite_window", "Rows.Tests.transfer", "infinite_integrated_window",
     "Rows.Resolves.trial_bound", "infinite_of_trial", "infinite_above_some_threshold",
     "finite_iff_trivial",
+)
+TILT = (
+    "AreaTilt.Column.moments_force_zero", "AreaTilt.Tilt.no_eigenvector",
+    "AreaTilt.Tilt.infinite_if_nonzero", "AreaTilt.Moments.factored",
+    "AreaTilt.Moments.no_eigenvector", "AreaTilt.Moments.infinite_if_nonzero",
+)
+PROOFS = (
+    ("CornerSymmetry.lean", "lean-corner.txt",
+     "b6be3937b0b96012c962e2d014b2b24122a8279077fc978aed9768b28fa72daf", CORNER),
+    ("AreaTilt.lean", "lean-tilt.txt",
+     "9b0f8a65824acb90ac4ab023bda5f09d7ddb767d10f84547172da5292cae5abf", TILT),
 )
 
 
@@ -32,12 +40,17 @@ def digest(path: Path) -> str:
 
 
 def verify(mathlib: Path | None) -> None:
-    require(digest(PROOF) == SOURCE_SHA, "Unexpected Lean source digest")
-    lines = [f"'GravitationalClock.{s}' depends on axioms: [propext, Classical.choice, Quot.sound]"
-             for s in THEOREMS]
-    require(LOG.read_text(encoding="utf-8").splitlines() == lines, "Unexpected recorded axiom report")
+    replay = []
+    for source, log, expected, names in PROOFS:
+        proof = ROOT / "formal" / source
+        require(digest(proof) == expected, f"Unexpected Lean digest for {source}")
+        lines = [f"'GravitationalClock.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+                 for name in names]
+        require((ROOT / "results" / log).read_text(encoding="utf-8").splitlines() == lines,
+                f"Unexpected recorded axiom report for {source}")
+        replay.append((proof, lines))
     if mathlib is None:
-        print("PASS  Lean source digest and recorded axiom report (no compiler invoked)")
+        print("PASS  Both Lean source digests and recorded axiom reports (no compiler invoked)")
         return
 
     def run(*args: str) -> str:
@@ -47,9 +60,10 @@ def verify(mathlib: Path | None) -> None:
     require(digest(mathlib / "lake-manifest.json") == MANIFEST_SHA, "Wrong Lake manifest")
     version = run("lake", "env", "lean", "--version")
     require(LEAN_REVISION in version and "4.36.0" in version, "Wrong Lean version")
-    result = run("lake", "env", "lean", "-DwarningAsError=true", str(PROOF))
-    require(result.splitlines() == lines, "The newly generated axiom report differs")
-    print(f"PASS  Lean 4.36.0 accepted the source and reproduced all {len(lines)} axiom reports")
+    for proof, lines in replay:
+        result = run("lake", "env", "lean", "-DwarningAsError=true", str(proof))
+        require(result.splitlines() == lines, f"New axiom report differs for {proof.name}")
+        print(f"PASS  Lean 4.36.0 accepted {proof.name} and reproduced all {len(lines)} axiom reports")
 
 
 if __name__ == "__main__":

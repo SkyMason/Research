@@ -1,4 +1,8 @@
-# A machine-checked implication for the incoming clock
+# Machine-checked implications for clock windows
+
+The two files prove independent sufficient conditions for excluding positive finite dimension. The first treats a local symmetry of the incoming clock form. [The second](#the-area-tilt) treats a bounded change of the angular distribution of area on a potentially larger space.
+
+## The incoming clock
 
 [CornerSymmetry.lean](CornerSymmetry.lean) proves an equivalence. **Under the operator hypotheses below, every positive finite threshold gives a finite-dimensional incoming window if and only if the form domain contains no nonzero vector.** If the domain contains one such vector, every sufficiently high finite threshold gives an infinite-dimensional window. If its normalized cost is at most $L>0$, the closed window through $L$ already suffices.
 
@@ -62,6 +66,19 @@ This follows from the representation of the form on $M$. The code derives symmet
 
 For the trial result also use $\int\sqrt t\,d\mu_v=1-\operatorname{Re}\langle Tv,v\rangle$ for a unit vector $v$ and $\|P_{W_L}v\|^2=\mu_v((-\infty,r])$. The former uses $1-T\ge0$. The projection identity permits both sides to be zero. Lean rules out zero by proving that a probability law with $\int\sqrt t\,d\mu_v\le\sqrt r$ must charge this closed interval. Finally the full family of such data is called `Windows`.
 
+## The area tilt
+
+[AreaTilt.lean](AreaTilt.lean) proves an algebraic and measure-theoretic version of Theorems 1–2 in [the tilt proof](../notes/area_tilt.md). [The guide](../AREA_TILT.md) states the proposed physical interpretation. The namespace is `GravitationalClock.AreaTilt`.
+
+* `Column` takes a closed linear graph at almost every point, with no nonzero vertical vector. Use the graph closures of the original operators. Each vector $x$ has a representative $B_y x$ on these graphs almost everywhere, with integrable squared norm and integral $\|x\|^2$. The formalization uses a single target space for all $y$, sufficient for the proposed operators. There is no global exceptional set required to work for every $x$.
+* `Weight` takes $0\le g\le1$ almost everywhere and requires each level set to be null. For the written proof divide $g$ by $M=e^{|c|}$, $Z$ by $M$ and $Z_2$ by $M^2$. This preserves (D4) with the inverse square root scaled accordingly.
+* `Column.moments_force_zero` proves that graph pairs $(v_k,g(y)^k B_y v_0)$ for all $k\ge0$ almost everywhere imply $v_0=0$. It builds the polynomials $(1-(s-r)^2)^n$ recursively. Dominated convergence gives the norm limit for each $r\in[0,1]$. At a graph point take $r=g(y)$ and use closedness.
+* `Moments` assumes measurability, the three weak moment identities of orders $0,1,2$, a symmetric bounded factor $B$ commuting with $Z$ with $B^2 Z=I$, and the translation identity $S Z S^*=B Z_2 B$ for a unitary $S$. Take $B=Z^{-1/2}$ in the application. This factor differs from the point operators $B_y$.
+* `Moments.factored` verifies the integrability and weak factorization of the difference (D5). `Tilt.no_eigenvector` uses just this factored formulation and injectivity of the factor. Starting with $Sx=z x$ it uses $v_k=B Z^k x$ in the graph argument. `Moments.no_eigenvector` gives the result for the original bounded comparison.
+* `Tilt.infinite_if_nonzero` and `Moments.infinite_if_nonzero` assume $S R=R T$ with $R$ unitary and $T$ bounded, and a $T$-invariant complex subspace containing a nonzero vector. They exclude finite dimension of this subspace. No invariance under $R$ is assumed.
+
+The formal proof takes the stated operator identities as hypotheses. It does not derive the canonical shear from the source algebra, prove existence of any accepted state, or cover the separate absolute continuity and overlap estimates.
+
 ## Replay
 
 The pinned versions are Lean 4.36.0 (`611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`) and [mathlib4 v4.36.0](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). With Git, Python and an installed Lean toolchain, run from `Gravitational-Clock`. Preparing a fresh checkout fetches mathlib and the build cache.
@@ -71,9 +88,9 @@ project="$PWD"
 work="$(mktemp -d)"
 git clone --depth 1 --branch v4.36.0 https://github.com/leanprover-community/mathlib4.git "$work/mathlib4"
 cd "$work/mathlib4"
-lake exe cache get $(awk '/^import / {print $2}' "$project/formal/CornerSymmetry.lean")
+lake exe cache get $(awk '/^import / {print $2}' "$project/formal/CornerSymmetry.lean" "$project/formal/AreaTilt.lean" | sort -u)
 cd "$project"
 python3 -I checks/check_formal.py --mathlib "$work/mathlib4"
 ```
 
-The last command checks revisions, invokes `lake env lean -DwarningAsError=true` and compares the [seven axiom reports](../results/lean-corner.txt). The reported axioms are propositional extensionality, classical choice and quotient soundness. The ordinary offline suite only verifies the source digest and the recorded report. It does not rerun the compiler.
+The last command checks revisions, invokes `lake env lean -DwarningAsError=true` and compares the [seven corner reports](../results/lean-corner.txt) and [six tilt reports](../results/lean-tilt.txt). The reported axioms are propositional extensionality, classical choice and quotient soundness. The ordinary offline suite only verifies the source digests and recorded reports. It does not rerun the compiler.
