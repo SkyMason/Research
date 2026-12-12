@@ -80,3 +80,10 @@
 * [The raw moment example](notes/area_tilt_moments.md) satisfies any prescribed finite list of consecutive raw translations and still has a fixed vector. [A separate return test](notes/area_returns.md) uses open amplitudes and a boost to probe for missing states at the original area.
 * [The Lean proof](formal/AreaTilt.lean) verifies the factorization, localization argument and finite-dimensional obstruction. The [replay](formal/README.md#replay) passed with all thirteen axiom reports across both files. [Arithmetic controls](checks/check_tilt.py) include tests of the Laurent correction and noncommuting variance identity.
 * The shear, the ordered comparison or an independent patch test, and clock invariance need verification in the actual representation. Survival at a finite reading is still required for a counterexample to (5.48c).
+
+## 13 · Normality, probability measurements and simultaneous cutoffs · 12 December 2026 UTC
+
+* [The guide](NORMALITY.md) distinguishes the incoming theorem from a physical closing rule. [One Borel probability function](notes/normal_curve.md) characterizes normality on the stated Fock space. The enlarged curve also determines the density matrix. [Two samples](notes/normal_samples.md) bound a weighted rank under a small-deficit condition.
+* [One fixed witness](notes/sequence_trace.md), [a vacuum reflection](notes/vacuum_pulse.md) and [smooth chart estimates](notes/tagged_chart.md) give the ingredients. [Dilation estimates](notes/simultaneous_tags.md) and [the simultaneous theorem](notes/simultaneous_curve.md) give one family testing trace-norm convergence even as both state and source are restricted.
+* [Finite controls](checks/check_normal.py) include all row and occupation masks of a small exchange model, rational Taylor and decoding estimates, parity reductions, the Gaussian identity and a failure example for simultaneous restrictions. All seventeen offline programs passed.
+* Neither the required convergence of normalized preparations nor the extension of these tests to all of $H_D$ has been derived from (4.52). These are criteria for a closure argument. The status of (5.48c) is open.

@@ -6,6 +6,7 @@ A nonzero finite-dimensional sector must meet two different tests. A clock that 
 
 ## Where to start
 
+* [When normalized probabilities force finite dimension](NORMALITY.md) gives one real family of bounded sources that tests convergence of incoming density matrices. One version handles simultaneous cut and mode limits. A separate two-sample bound requires additional control near zero.
 * [A bounded area test](AREA_TILT.md) uses a change of the angular distribution of area to exclude positive finite dimension under explicit operator hypotheses. The argument also works for noncommuting densities. Finitely many raw moment identities can all pass while the required normalized identity fails.
 * [Two angular pulses and the rank question](ANGULAR_PAIR.md) give a uniform test on the full represented space. Every nonzero finite-dimensional space in the ordinary oscillator loses more than 8.25% of its uniform mixture under at least one pulse. The required transfers to the gravitational state are stated separately.
 * [Prior work and source audit](LITERATURE.md) maps the relevant equations and identifies arguments that have already been made. The [extended review](PRIOR_CLAIMS.md) compares all four versions and examines twenty Zenodo files, including a rerun of the advertised Lean proof.
