@@ -1,9 +1,9 @@
 E* = 851.404967500 MeV; theorem levels E_n = E* n/(n-1) for integer n >= 2 lie in (851.4, 1702.8] MeV
 
 row particle            x                      E(x) repro       printed      rel.diff    delta% vs comparison mass
-  1 nu_e             -1 - pi**30/470184984576000000000000000         0.000000       0.000000  1.6e-07  -0.8547
-  2 nu_mu            -1 - pi**28/7836416409600000000000000         0.000000       0.000000  3.3e-08  +3.1015
-  3 nu_tau           -1 - pi**26/130606940160000000000000         0.000000       0.000000  5.0e-08  +9.6706
+  1 nu_e             -1 - pi**30/470184984576000000000000000     1.487180e-09   1.487180e-09  1.6e-07  -0.8547
+  2 nu_mu            -1 - pi**28/7836416409600000000000000     9.040972e-09   9.040972e-09  3.3e-08  +3.1015
+  3 nu_tau           -1 - pi**26/130606940160000000000000     5.496252e-08   5.496252e-08  5.0e-08  +9.6706
   4 e-               -1 - 4/(675*pi**2)               0.510895       0.510895  7.3e-07  -0.0204
   5 u                -1 - 1/(125*pi)                  2.162578       2.162578  6.1e-09  +0.1194
   6 d                -181/180                         4.703895       4.703895  3.2e-08  +0.0829
@@ -62,17 +62,20 @@ row particle            x                      E(x) repro       printed      rel
  59 H                pi**2/1440                  125073.522023  125073.522023  3.3e-12  -0.0451
  60 t                pi**2/2000                  173382.123100  173382.123100  2.5e-12  +0.4531
 
-max relative difference, reproduced vs printed E(x): 7.34e-07 (printed values carry 7+ significant digits)
+max relative difference, reproduced vs printed E(x): 7.34e-07 (largest on row 4, printed 0.510895, which has 6 significant digits; the difference is inside that last digit)
 
 rows: 60; distinct x values: 57; integer x (theorem levels): 1 (row [20])
 rows with x < 0 (outside the paper's stated domain 'every real x > 0'): 15 (rows 1-15)
 menu classes used:
-  rational times power of pi (powers seen: [-3, -2, -1, 0, 1, 2, 3, 26, 28, 30]): 40
   rational: 12
+  single-term rational times pi^k (k in [-3, -2, -1, 1, 2, 3]): 36
+  neutrino -1 - (pi^2/60)^m, m = 13, 14, 15: 3
+  two-term in pi (neutron: pi^2 - 2/(3 pi)): 1
   algebraic (sqrt 5, sqrt 6): 4
   named constant (Glaisher A, zeta zero gamma_2, zeta(5)): 3
   integer: 1
-forms: x = r pi^k (k in [-3, -2, -1, 0, 1, 2, 3, 26, 28, 30] ), x = -1 - r pi^k, x = -1 - (pi^2/60)^m with m = 13, 14, 15, plus sqrt and named constants
+class counts sum to 60
+forms: single-term x = r pi^k or -1 - r pi^k (k in [-3, -2, -1, 1, 2, 3] ), neutrinos x = -1 - (pi^2/60)^m with m = 13, 14, 15, one two-term row x = pi^2 - 2/(3 pi), plus sqrt and named constants
 free picks: one x per row -> 57 chosen numbers for 60 masses (the formula itself has no free parameter)
 
 paper's |delta| over rows 4-60 (neutrino rows excluded, they have no measured central mass): median 0.0141%, max 0.4531%

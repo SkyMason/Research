@@ -89,16 +89,26 @@ def Ex(x):
     E = sp.N(Estar_hp*(1 + 1/xs), 50)
     return float(E), float(sp.N(xs, 30))
 
-maxrel = 0.0; xs = []; deltas = []
+def fmt_mev(v, width):
+    # Rows 1-3 are 1e-9 to 5e-8 MeV. Fixed-point .6f prints them as 0.
+    text = f"{v:.6e}" if abs(v) < 1e-3 else f"{v:.6f}"
+    return f"{text:>{width}}"
+
+maxrel = 0.0; max_at = None; xs = []; deltas = []
 print("\nrow particle            x                      E(x) repro       printed      rel.diff    delta% vs comparison mass")
 for row, name, x, Ep, M in ROWS:
     E, xv = Ex(x)
     rel = abs(E - Ep)/Ep
-    maxrel = max(maxrel, rel)
+    if rel >= maxrel:
+        maxrel = rel
+        max_at = (row, name, Ep)
     d = 100*(Ep - M)/M
     xs.append((row, name, x, xv)); deltas.append((row, name, d))
-    print(f"{row:3d} {name:16s} {str(x):24s} {E:16.6f} {Ep:14.6f}  {rel:.1e}  {d:+.4f}")
-print(f"\nmax relative difference, reproduced vs printed E(x): {maxrel:.2e} (printed values carry 7+ significant digits)")
+    print(f"{row:3d} {name:16s} {str(x):24s} {fmt_mev(E, 16)} {fmt_mev(Ep, 14)}  {rel:.1e}  {d:+.4f}")
+digit_note = ""
+if max_at is not None and max_at[0] == 4:
+    digit_note = " (largest on row 4, printed 0.510895, which has 6 significant digits; the difference is inside that last digit)"
+print(f"\nmax relative difference, reproduced vs printed E(x): {maxrel:.2e}{digit_note}")
 
 n_int = sum(1 for _, _, x, xv in xs if x.is_Integer)
 n_neg = sum(1 for _, _, x, xv in xs if xv < 0)
@@ -106,21 +116,62 @@ distinct = len({str(x) for _, _, x, _ in xs})
 print(f"\nrows: {len(xs)}; distinct x values: {distinct}; integer x (theorem levels): {n_int} (row {[r for r,_,x,_ in xs if x.is_Integer]})")
 print(f"rows with x < 0 (outside the paper's stated domain 'every real x > 0'): {n_neg} (rows {min(r for r,_,_,xv in xs if xv<0)}-{max(r for r,_,_,xv in xs if xv<0)})")
 
+def pi_powers(x):
+    """Exponents of pi in the expanded terms that contain pi.
+
+    degree(numer) - degree(denom) on together(x) cancels pi^k in -1 - r/pi^k
+    and reports 0. Expanding and reading each term's exponent keeps that power.
+    """
+    expr = sp.expand(x)
+    parts = expr.args if expr.is_Add else (expr,)
+    powers = []
+    for term in parts:
+        if not term.has(pi):
+            continue
+        _, k = term.as_coeff_exponent(pi)
+        if not k.is_integer:
+            raise ValueError(f"non-integer pi power in {x}")
+        powers.append(int(k))
+    return tuple(powers)
+
 def kind(x):
     s = str(x)
     if x.is_Integer: return "integer"
     if x.is_Rational: return "rational"
     if 'Glaisher' in s or 'gamma_2' in s or 'zeta' in s: return "named constant (Glaisher A, zeta zero gamma_2, zeta(5))"
     if 'sqrt' in s: return "algebraic (sqrt 5, sqrt 6)"
-    return "rational times power of pi (powers seen: " 
+    powers = pi_powers(x)
+    if powers in ((26,), (28,), (30,)):
+        return "neutrino -1 - (pi^2/60)^m, m = 13, 14, 15"
+    if len(powers) == 1:
+        return "single-term rational times pi^k"
+    if len(powers) > 1:
+        return "two-term in pi (neutron: pi^2 - 2/(3 pi))"
+    return "unclassified"
+
 kinds = {}
 for _, _, x, _ in xs:
     k = kind(x); kinds[k] = kinds.get(k, 0) + 1
-pows = sorted({int(sp.degree(sp.together(x).as_numer_denom()[0], pi)) - int(sp.degree(sp.together(x).as_numer_denom()[1], pi)) for _, _, x, _ in xs if x.has(pi) and not x.has(sp.Symbol)})
+if sum(kinds.values()) != len(xs) or "unclassified" in kinds:
+    raise SystemExit(f"row classes do not partition the table: {kinds}")
+single_pows = sorted({pi_powers(x)[0] for _, _, x, _ in xs if kind(x) == "single-term rational times pi^k"})
+if 0 in single_pows or not set(single_pows) <= {-3, -2, -1, 1, 2, 3}:
+    raise SystemExit(f"unexpected single-term pi powers: {single_pows}")
+order = [
+    "rational",
+    "single-term rational times pi^k",
+    "neutrino -1 - (pi^2/60)^m, m = 13, 14, 15",
+    "two-term in pi (neutron: pi^2 - 2/(3 pi))",
+    "algebraic (sqrt 5, sqrt 6)",
+    "named constant (Glaisher A, zeta zero gamma_2, zeta(5))",
+    "integer",
+]
 print("menu classes used:")
-for k, v in kinds.items():
-    print(f"  {k}{str(pows)+')' if k.startswith('rational times') else ''}: {v}")
-print("forms: x = r pi^k (k in", pows, "), x = -1 - r pi^k, x = -1 - (pi^2/60)^m with m = 13, 14, 15, plus sqrt and named constants")
+for k in order:
+    extra = f" (k in {single_pows})" if k.startswith("single-term") else ""
+    print(f"  {k}{extra}: {kinds.get(k, 0)}")
+print(f"class counts sum to {sum(kinds[k] for k in order)}")
+print("forms: single-term x = r pi^k or -1 - r pi^k (k in", single_pows, "), neutrinos x = -1 - (pi^2/60)^m with m = 13, 14, 15, one two-term row x = pi^2 - 2/(3 pi), plus sqrt and named constants")
 print(f"free picks: one x per row -> {distinct} chosen numbers for {len(xs)} masses (the formula itself has no free parameter)")
 
 absd = np.array([abs(d) for r, n, d in deltas if r > 3])

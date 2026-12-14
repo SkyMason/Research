@@ -4,15 +4,17 @@ Paper: Anonymous, Zenodo, version 1, 2026-11-28, CC BY 4.0, https://doi.org/10.5
 
 These notes take seven problems raised in a referee-style review of the preprint, re-check each one against the paper text and primary sources, and test the math with scripts. Full detail is in [notes.md](notes.md). Sources are in [references.md](references.md). Scripts and their recorded outputs are in [scripts/](scripts/).
 
+These notes are separate from [Can light circulate on the Poincaré homology sphere?](../../Poincare-Electromagnetism/README.md). That investigation checks the Maxwell field, the closed energy paths, and why a classical Maxwell stress tensor cannot be the paper's cosmological fluid. It already uses p = -(2/3) u. The column "Off-repo draft" compares these notes with a referee checklist that is not in this repository. It does not refer to that investigation. These notes add the mass table, the CMB ratio, the Riemann-hypothesis section, and a verdict on each of the seven problems.
+
 ## Summary
 
 - The central theorem (C1) is correct. A null, source-free Maxwell field with omega = 2c/R exists on S^3/I*. Our script confirms all four Maxwell equations, the null condition, and the paper's printed numbers. The result is not new: the curl spectrum of spherical space forms, which gives these frequencies, is in Bär (2019). The same field exists on S^3 and on every left quotient S^3/Gamma, so it does not select I*.
 - The physical claims need extra assumptions that the theorem does not supply: the energy levels are set by hand, the particle-mass inputs x are chosen per particle, the cosmological fluid is assumed, and the CMB value is matched in kelvin by definition.
-- The cosmology section is internally consistent. An earlier version of our review said otherwise; that was wrong.
+- The cosmology section is internally consistent. An off-repo draft checklist said otherwise; that was wrong.
 
 ## Per-problem verdicts
 
-| # | Problem | Paper page | Verdict | Our earlier review |
+| # | Problem | Paper page | Verdict | Off-repo draft |
 |---|---------|-----------|---------|--------------------|
 | 1 | C1 null Maxwell field on S^3/I*, omega = 2c/R | p.1 | Not a problem (correct, not new) | Right |
 | 2 | C2 "physically existing" space | p.1, p.3 | Fatal as stated | Right, but the dodecahedral limit is from Planck 2013, not Planck 2015 |

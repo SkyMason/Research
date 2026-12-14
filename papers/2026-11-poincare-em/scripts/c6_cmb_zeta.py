@@ -38,7 +38,13 @@ for a, b, cc, d in itertools.product(range(10), repeat=4):
         cands.append(((a + 1, b + 1, cc + 1, d + 1), val))
 lo, hi = T0 - 2*0.00057, T0 + 2*0.00057
 hits = [(k, v) for k, v in cands if lo <= v <= hi]
-print(f"\nLook-elsewhere test: ratios (g_a - g_b)/(g_c - g_d) with a,b,c,d in 1..10 and c != d (a shared index is allowed): {len(cands)} positive values")
+def canonical(k):
+    # (b, a, d, c) is the same algebraic ratio: both differences change sign.
+    a, b, c, d = k
+    return min(k, (b, a, d, c))
+
+unique = {canonical(k) for k, _ in cands}
+print(f"\nLook-elsewhere test: ratios (g_a - g_b)/(g_c - g_d) with a,b,c,d in 1..10 and c != d (a shared index is allowed): {len(cands)} positive ordered tuples, {len(unique)} after identifying (a,b,c,d) with (b,a,d,c)")
 print(f"  within 2 sigma of {T0} K: {len(hits)}")
 for k, v in hits[:10]:
     print("   ", k, mp.nstr(v, 10))
@@ -47,6 +53,6 @@ dpaper = abs(float(ratio) - T0)
 near = [(k, v) for k, v in cands if abs(float(v) - T0) <= dpaper]
 paper_in = any(k == (3, 1, 3, 2) for k, _ in near)
 tag = "includes the paper's ratio (3,1,3,2)" if paper_in else "does not include the paper's ratio (3,1,3,2)"
-print(f"  within the paper's own distance (|v - T0| <= {dpaper:.6f} K): {len(near)} of {len(cands)} ({tag})")
+print(f"  within the paper's own distance (|v - T0| <= {dpaper:.6f} K): {len(near)} of {len(cands)} ordered tuples, {len({canonical(k) for k, _ in near})} algebraic ratio ({tag})")
 for k, v in near[:10]:
     print("   ", k, mp.nstr(v, 10))
