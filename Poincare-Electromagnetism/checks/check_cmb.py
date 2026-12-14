@@ -132,6 +132,12 @@ def main():
         if abs(value - combined) <= 2 * combined_sigma
     ]
     paper_key = (3, 1, 3, 2)
+    if abs(ratio - identity) >= 1e-12:
+        raise ArithmeticError("the page 16 identity does not match the ratio")
+    if abs(ratio - 2.726655515) >= 1e-9:
+        raise ArithmeticError(ratio)
+    if len(candidates) != 4050 or len(unique) != 2025 or len(two_sigma) != 0:
+        raise ArithmeticError((len(candidates), len(unique), len(two_sigma)))
     if paper_key not in {key for key, _ in near}:
         raise ArithmeticError("the paper ratio is missing from the search")
     if len(near_ratios) != 1:

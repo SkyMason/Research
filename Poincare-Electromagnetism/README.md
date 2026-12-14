@@ -25,6 +25,8 @@ From the repository root, run the offline checks with Python 3.10 or newer. They
 
 ```sh
 python3 -I Poincare-Electromagnetism/checks/check_model.py
+python3 -I Poincare-Electromagnetism/checks/check_masses.py
+python3 -I Poincare-Electromagnetism/checks/check_cmb.py
 ```
 
 The [derivation](DERIVATION.md) gives the argument for all points and times. The [checks](checks/check_model.py) test its algebra, signs and numerical scales. The [checkpoint](CHECKPOINTS.md) records the PDF fingerprint, review scope and the next tests to run.

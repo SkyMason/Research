@@ -1,6 +1,6 @@
 # Seven problems in the preprint
 
-Anonymous, *The Intrinsic Geometry of Electromagnetism is the Poincaré Homology Sphere*, Zenodo, 28 November 2026, [10.5281/zenodo.24616012](https://doi.org/10.5281/zenodo.24616012). The Maxwell field, its closed energy paths, and the stress of the page 3 fluid are in [the derivation](DERIVATION.md). This note checks seven further claims on pages 1, 2, 3, 4, 16, 19, 22, and 25. Short quotes are from that preprint under CC BY 4.0.
+Anonymous, *The Intrinsic Geometry of Electromagnetism is the Poincaré Homology Sphere*, Zenodo, 28 November 2026, [10.5281/zenodo.24616012](https://doi.org/10.5281/zenodo.24616012). The Maxwell field, its closed energy paths, and the stress of the page 3 fluid are in [the derivation](DERIVATION.md). This note checks seven claims on pages 1, 2, 3, 4, 16, 19, 22, and 25. Short quotes are from that preprint under CC BY 4.0.
 
 ## Verdicts
 
@@ -40,7 +40,7 @@ Page 2 lists 60 masses from $E(x)=E_*(1+1/x)$, with $E_*=120 m_e c^2/(\alpha\pi^
 
 The table uses 57 distinct inputs. One input is an integer, the only case covered by $E_n$. Rows 1 through 15 have $x<-1$, outside the stated domain $x>0$.
 
-The 60 inputs fall into seven classes: 12 rationals; 36 single-term values $r\pi^k$ or $-1-r\pi^k$ with $k\in\{-3,-2,-1,1,2,3\}$; 3 neutrino values $-1-(\pi^2/60)^m$ for $m=13,14,15$; one two-term value, $\pi^2-2/(3\pi)$, the neutron; 4 square roots; 3 named constants (Glaisher's constant, the second zeta zero, and $\zeta(5)$); and one integer. For a shifted power $-1-r/\pi^k$, the exponent is $-k$. Cancelling $\pi^k$ in the numerator and the denominator would report $0$ and merge the neutrino and neutron rows into the same class.
+The 60 inputs fall into seven classes: 12 rationals; 36 single-term values $r\pi^k$ or $-1-r\pi^k$ with $k\in\{-3,-2,-1,1,2,3\}$; 3 neutrino values $-1-(\pi^2/60)^m$ for $m=13,14,15$; one two-term value, $\pi^2-2/(3\pi)$, the neutron; 4 square roots; 3 named constants (Glaisher's constant, the second zeta zero, and $\zeta(5)$); and one integer. For a shifted power $-1-r/\pi^k$, the exponent kept by the check is $-k$.
 
 A menu $x=(p/q)\pi^k$ or $x=-1-(p/q)\pi^k$, with $k$ from $-3$ to $3$ and coprime $p,q\le 100$, has 85218 positive energies. Its median absolute error on the 57 comparison masses in rows 4 to 60 is $0.00279\%$. On 2280 fake masses, each comparison mass times a fixed sample from $[0.95,1.05]$, the median is $0.00264\%$. Of those fake masses, $87.1\%$ land inside the table's own median error, $0.0141\%$. With $p,q\le 30$ the real masses fit somewhat better than the fakes ($0.01612\%$ against $0.02831\%$). Recorded lines are in [results/masses.txt](results/masses.txt).
 
@@ -50,7 +50,7 @@ The three neutrino comparison values are not a conflict with KATRIN (Science 388
 
 [Section 4](DERIVATION.md#4-the-gravitational-source-test) starts from the assumed energy $\mathcal{E}=\beta a^2$, obtains $p=-2u/3$ and the printed bounce, and shows that the Maxwell stress is not that fluid. [check_model.py](checks/check_model.py) tests the constraint $\dot a^2+c^2=Ka$ and the ratio $p/u=-2/3$.
 
-For $a(t)=c^2/K+Kt^2/4$, set $u=Kt/(2c)$. Then $c\,dt/a(t)=2\,du/(1+u^2)$, so the integral over the real line is $2\pi$. The geometry is closed, so the curvature density in the Planck sign is $\Omega_K<0$. Adding matter does not change that sign.
+For $a(t)=c^2/K+Kt^2/4$, set $s=Kt/(2c)$. Then $c\,dt/a(t)=2\,ds/(1+s^2)$, so the integral over the real line is $2\pi$. The geometry is closed, so the curvature density in the Planck sign is $\Omega_K<0$. Adding matter does not change that sign.
 
 ## 6. CMB temperature
 

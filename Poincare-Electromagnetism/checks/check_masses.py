@@ -99,9 +99,29 @@ def machin_pi():
 
 
 def zeta5():
-    total = Decimal(0)
-    for n in range(1, 80):
-        total += Decimal(1) / Decimal(n) ** 5
+    """zeta(5) by Euler-Maclaurin. A bare sum through n=79 misses the last printed digit."""
+    from math import factorial
+
+    order = 16
+    column = [Fraction(0) for _ in range(order + 1)]
+    bernoulli = [Fraction(0) for _ in range(order + 1)]
+    for m in range(order + 1):
+        column[m] = Fraction(1, m + 1)
+        for j in range(m, 0, -1):
+            column[j - 1] = j * (column[j - 1] - column[j])
+        bernoulli[m] = column[0]
+    s = 5
+    terms = 30
+    total = sum((Decimal(1) / Decimal(n) ** s) for n in range(1, terms))
+    width = Decimal(terms)
+    total += width ** (1 - s) / Decimal(s - 1) + Decimal(1) / 2 * width ** (-s)
+    for k in range(1, 7):
+        m = 2 * k
+        rising = Decimal(1)
+        for j in range(m - 1):
+            rising *= Decimal(s + j)
+        coef = Decimal(bernoulli[m].numerator) / Decimal(bernoulli[m].denominator)
+        total += coef / Decimal(factorial(m)) * rising * width ** (-s - m + 1)
     return total
 
 
@@ -137,11 +157,7 @@ def evaluate(kind, circle, glaisher, gamma2, zeta_five):
 
 
 def pi_powers(kind):
-    """Exponent of each pi term after a constant shift is removed.
-
-    For -1 - r/pi^k the combined numerator and denominator both contain pi^k.
-    The power that enters the menu is -k, not the cancelled degree 0.
-    """
+    """Pi exponents in the monomial, after a constant shift is removed."""
     tag = kind[0]
     if tag == "nu":
         return (2 * kind[1],)
@@ -169,6 +185,20 @@ def classify(kind):
     if tag in ("shift", "term"):
         return "single-term"
     raise ValueError(tag)
+
+
+def rounds_to_printed(energy, printed):
+    """True when energy rounds to the printed digits, scientific or fixed."""
+    text = printed.lower()
+    if "e" in text:
+        mantissa, exponent = text.split("e")
+        places = len(mantissa.split(".")[1]) if "." in mantissa else 0
+        shifted = energy.scaleb(-int(exponent))
+        quantum = Decimal(10) ** -places
+        return shifted.quantize(quantum) == Decimal(mantissa)
+    places = len(text.split(".")[1]) if "." in text else 0
+    quantum = Decimal(10) ** -places
+    return energy.quantize(quantum) == Decimal(printed)
 
 
 def median(values):
@@ -236,9 +266,13 @@ def main():
             powers = pi_powers(kind)
             if label == "single-term":
                 single_powers.update(powers)
-            if value < 0:
+            if value < -1:
                 below.append(row)
+            elif value < 0:
+                raise ArithmeticError(f"row {row} has -1 <= x < 0")
             chosen.add(str(kind))
+            if not rounds_to_printed(energy, printed):
+                raise ArithmeticError(f"row {row} {name} rounds to {energy}, printed {printed}")
             if worst is None or rel > worst[0]:
                 worst = (rel, row, name, printed)
             levels.append((row, name, energy, Decimal(printed), rel, Decimal(comparison)))
@@ -258,7 +292,9 @@ def main():
             raise ArithmeticError(classes)
         if below != list(range(1, 16)):
             raise ArithmeticError(below)
-        if worst[1] != 4:
+        if len(chosen) != 57:
+            raise ArithmeticError(len(chosen))
+        if worst[1] != 4 or worst[0] >= Decimal("1e-6"):
             raise ArithmeticError(worst)
         print(
             f"max relative difference {float(worst[0]):.2e} "
