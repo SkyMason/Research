@@ -16,7 +16,7 @@ We checked a source-free Maxwell field with closed energy-flow paths in [the Zen
 
 * [Field equations and the gravitational source test](Poincare-Electromagnetism/DERIVATION.md)
 * [First checkpoint, sources and next questions](Poincare-Electromagnetism/CHECKPOINTS.md)
-* [Referee notes on the preprint](papers/2026-11-poincare-em/README.md)
+* [Review of seven problems in the preprint](Poincare-Electromagnetism/REVIEW.md)
 
 ## Contributing
 

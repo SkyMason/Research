@@ -15,6 +15,7 @@ This project examines Anonymous, *The Intrinsic Geometry of Electromagnetism Is 
 | Does this select a unique space or discrete energies? | The same local construction works on $S^3$ and $\mathbb{RP}^3$. Rescaling the amplitude continuously changes the energy. | [Two controls](DERIVATION.md#3-what-the-construction-selects) |
 | Can this classical field alone supply the paper's cosmological fluid? | No, under ordinary Einstein–Maxwell theory. The required fluid has $p=-2u/3$. A classical Maxwell stress tensor is traceless. | [Stress and expansion](DERIVATION.md#4-the-gravitational-source-test) |
 | Do the results establish that light creates spacetime, that information itself has gravitational mass, or that the pictured structure represents hydrogen? | We found no derivation establishing these interpretations in the material reviewed. | [Evidence needed](CHECKPOINTS.md#where-to-resume) |
+| Do the mass table, the CMB ratio, and the Riemann-hypothesis remarks follow from the field? | No. Each mass uses its own input. Page 16 assigns the kelvin number by definition. The Riemann-hypothesis statements are classical. | [Review](REVIEW.md). `python3 -I Poincare-Electromagnetism/checks/check_masses.py` and `python3 -I Poincare-Electromagnetism/checks/check_cmb.py` |
 
 The two models on pages 1 and 3 can be studied independently. Page 3 explicitly assumes a perfect fluid. The obstruction applies when the Maxwell field is proposed as its only source.
 
