@@ -50,7 +50,7 @@ Notation: S^3/I* is the quotient of the 3-sphere by the binary icosahedral group
 **(d) Falsifiable version.**
 - Matched circles: a fundamental domain smaller than the last scattering sphere gives pairs of circles with matching temperature patterns. Derivation from geometry: the dodecahedral domain has 12 faces, so 6 pairs of back-to-back circles. Unverified here: the exact twist angle; we did not re-read a source for it.
 - Low multipoles: Luminet et al. (2003) proposed this space to explain the weak CMB correlations above 60 degrees. A repaired model must predict the quadrupole and octopole power for a stated r_c before fitting.
-- Curvature: a stated Omega_K > 0 that future data can exclude.
+- Curvature: a stated Omega_K < 0 (closed universe) that future data can exclude.
 
 **(e) Verdict: fatal as stated.** The claim does not follow from the theorem, and the cosmological version is constrained by Planck 2013.
 
@@ -79,7 +79,7 @@ Notation: S^3/I* is the quotient of the 3-sphere by the binary icosahedral group
 **(a) Claim (p.2).** E(x) = E*(1 + 1/x) gives 60 entries from the electron neutrino to the top quark. The table notes say "Each input is fixed before matching" and that the field formulas "extend to every real x > 0".
 
 **(b) Re-check (script c3_mass_table.py; x values transcribed from p.2).**
-- The script reproduces all 60 printed E(x) values. Largest relative difference: 5.1e-5 (neutrino row 1, where E is extremely sensitive to x). All other rows agree to the printed digits.
+- The script reproduces all 60 printed E(x) values to the printed digits. Largest relative difference: 7.3e-7 (electron, row 4), inside the last printed digit. The neutrino inputs sit extremely close to x = -1, so the script evaluates 1 + 1/x before converting to float.
 - 60 rows use 57 distinct x values. Each value is chosen per particle. So there are 57 chosen numbers for 60 masses. The formula has no other parameter, so the choice of x carries all the fit.
 - Menu of x seen in the table: rational numbers (12 rows), rational times pi^k with k from -3 to 3 (40 rows, including forms -1 - r pi^k), (pi^2/60)^m with m = 13, 14, 15 for the neutrinos, sqrt(5) and sqrt(6) forms (4 rows), Glaisher's constant, the second zeta zero, and zeta(5) (3 rows), and one integer (x = 8, eta'(958)). Denominators go up to 3125.
 - Only 1 of 60 rows uses an integer x, which is the only case the theorem covers. The theorem's levels E* n/(n-1) all lie between 851.4 MeV and 1702.8 MeV (derivation).
@@ -109,7 +109,7 @@ Notation: S^3/I* is the quotient of the 3-sphere by the binary icosahedral group
 
 **(c) Fixable?** As a toy model, yes: it is a consistent closed FLRW solution with a w = -2/3 fluid. To be physical it needs (1) a physical source with w = -2/3 (the Maxwell field is not one), (2) a reason for E = beta a^2 and a value for kappa, and (3) matter and radiation. Cost: with those added it becomes a closed wCDM model with constant w = -2/3, and the electromagnetic theorem plays no role.
 
-**(d) Falsifiable version.** Derivation: for the paper's model, H(z)^2 = H0^2 [Omega_x (1+z) + Omega_k (1+z)^2] with Omega_k < 0 and Omega_x = 1 - Omega_k > 1, and deceleration parameter q0 = -Omega_x/2. A repaired version with matter would predict a distance-redshift relation that supernova and BAO data can test, and a positive Omega_K that CMB data can test. Unverified: we did not read a current constraint on constant w, so we do not claim the model is excluded by number.
+**(d) Falsifiable version.** Derivation: for the paper's model, H(z)^2 = H0^2 [Omega_x (1+z) + Omega_k (1+z)^2] with Omega_k < 0 and Omega_x = 1 - Omega_k > 1, and deceleration parameter q0 = -Omega_x/2. A repaired version with matter would predict a distance-redshift relation that supernova and BAO data can test, and a negative Omega_K that CMB data can test. Unverified: we did not read a current constraint on constant w, so we do not claim the model is excluded by number.
 
 **(e) Verdict: the internal error is not a problem (our review was wrong). The physical link to electromagnetism is unsupported.**
 
@@ -124,7 +124,7 @@ Notation: S^3/I* is the quotient of the 3-sphere by the binary icosahedral group
 - Fixsen (ApJ 707, 916, 2009; arXiv 0911.1955) gives 2.72548 +/- 0.00057 K from all measurements. The difference is +0.001176 K = +2.06 sigma. Against the FIRAS-only recalibration in the same paper (2.7260 +/- 0.0013 K) the difference is +0.50 sigma. Our review's "about 2 sigma" is right for the combined value. It should also state the 0.5 sigma figure for FIRAS alone.
 - How the paper gets kelvin: it writes "T_CMB/K :=", which defines the dimensionless ratio to be the temperature in kelvin. Nothing in the step produces a unit. So the match is to the number in one human unit. The same temperature is 4.90586 degrees Rankine and k_B T = 234.86 micro-eV (script). Our review's point holds.
 - Derivation (standard physics): the CMB temperature falls as 1/a as the universe expands, so the present value is not a constant of nature. A fixed number cannot be "the" CMB temperature at all epochs.
-- Look-elsewhere test (derivation): among 2520 positive ratios (gamma_a - gamma_b)/(gamma_c - gamma_d) from the first 10 zeros, none is within 2 sigma of 2.72548 K, and none is closer than the paper's own value. So the paper's pick is not drawn from a crowd of near hits. It is still a single number with no rule that picks this ratio over others, and it misses the combined value by 2.06 sigma.
+- Look-elsewhere test (derivation): among 4050 positive ratios (gamma_a - gamma_b)/(gamma_c - gamma_d) from the first 10 zeros, allowing a shared index and excluding a zero denominator, none is within 2 sigma of 2.72548 K. The only values within the paper's own distance are the paper's ratio and the same ratio with both differences reversed. None is closer. So the paper's pick is not drawn from a crowd of near hits. It is still a single number with no rule that picks this ratio over others, and it misses the combined value by 2.06 sigma.
 - The paper also names gamma1/gamma2 = 0.672376 "h(xi)" and gamma2/gamma3 = 0.840516 "S8(xi)" (p.16). These names match standard cosmological parameter names. We did not find a stated comparison on p.16, so we draw no conclusion.
 
 **(c) Fixable?** Not without a physical mechanism that sets both a temperature scale (an energy in units of k_B) and the epoch. A dimensionless repair could predict a ratio of two temperatures or energies. Cost: the current number would have to be dropped.

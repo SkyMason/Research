@@ -26,8 +26,8 @@ These notes take seven problems raised in a referee-style review of the preprint
 
 - c1_maxwell_s3.py: frame orthonormal, div X_a = 0, curl X_a = -(2/R) X_a; all four Maxwell equations hold only for omega = 2c/R; E.B = 0, |E| = c|B|; I* has order 120 and contains -1; the field is I*-invariant; E* = 851.404967499694 MeV, R = 0.46353260 fm, omega = 1.29351185e24 s^-1, Vol = 1.63828462e-47 m^3 match the paper; field stress tensor diag(0, 0, u), mean pressure u/3.
 - c4_friedmann.py: E ~ a^2 needs w = -2/3 (as the paper states); the paper's a(t) solves the Friedmann and acceleration equations; conformal time total = 2 pi.
-- c6_cmb_zeta.py: ratio = 2.72665551506; +2.06 sigma vs 2.72548 +/- 0.00057 K; +0.50 sigma vs 2.7260 +/- 0.0013 K; no other zero-gap ratio from the first 10 zeros is closer.
-- c3_mass_table.py: all 60 printed E(x) reproduced (max relative difference 5.1e-5); 57 distinct chosen x for 60 masses; 1 integer x; 15 rows with x < -1; a simple menu fits fake masses as well as real ones (median 0.0027% against 0.0028%).
+- c6_cmb_zeta.py: ratio = 2.72665551506; +2.06 sigma vs 2.72548 +/- 0.00057 K; +0.50 sigma vs 2.7260 +/- 0.0013 K; no other zero-gap ratio from the first 10 zeros, shared indices included, is closer.
+- c3_mass_table.py: all 60 printed E(x) reproduced (max relative difference 7.3e-7); 57 distinct chosen x for 60 masses; 1 integer x; 15 rows with x < -1; a simple menu fits fake masses as well as real ones (median 0.0027% against 0.0028%).
 
 ## Overall conclusion
 

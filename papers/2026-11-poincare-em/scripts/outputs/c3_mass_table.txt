@@ -1,9 +1,9 @@
 E* = 851.404967500 MeV; theorem levels E_n = E* n/(n-1) for integer n >= 2 lie in (851.4, 1702.8] MeV
 
 row particle            x                      E(x) repro       printed      rel.diff    delta% vs comparison mass
-  1 nu_e             -1 - pi**30/470184984576000000000000000         0.000000       0.000000  5.1e-05  -0.8547
-  2 nu_mu            -1 - pi**28/7836416409600000000000000         0.000000       0.000000  4.4e-06  +3.1015
-  3 nu_tau           -1 - pi**26/130606940160000000000000         0.000000       0.000000  8.8e-07  +9.6706
+  1 nu_e             -1 - pi**30/470184984576000000000000000         0.000000       0.000000  1.6e-07  -0.8547
+  2 nu_mu            -1 - pi**28/7836416409600000000000000         0.000000       0.000000  3.3e-08  +3.1015
+  3 nu_tau           -1 - pi**26/130606940160000000000000         0.000000       0.000000  5.0e-08  +9.6706
   4 e-               -1 - 4/(675*pi**2)               0.510895       0.510895  7.3e-07  -0.0204
   5 u                -1 - 1/(125*pi)                  2.162578       2.162578  6.1e-09  +0.1194
   6 d                -181/180                         4.703895       4.703895  3.2e-08  +0.0829
@@ -62,7 +62,7 @@ row particle            x                      E(x) repro       printed      rel
  59 H                pi**2/1440                  125073.522023  125073.522023  3.3e-12  -0.0451
  60 t                pi**2/2000                  173382.123100  173382.123100  2.5e-12  +0.4531
 
-max relative difference, reproduced vs printed E(x): 5.07e-05 (printed values carry 7+ significant digits)
+max relative difference, reproduced vs printed E(x): 7.34e-07 (printed values carry 7+ significant digits)
 
 rows: 60; distinct x values: 57; integer x (theorem levels): 1 (row [20])
 rows with x < 0 (outside the paper's stated domain 'every real x > 0'): 15 (rows 1-15)

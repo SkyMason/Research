@@ -26,21 +26,27 @@ print("\nThe same measured temperature in other units:")
 print(f"  {T0} K = {T0*1.8:.5f} degrees Rankine = {T0*kB_eV*1e6:.4f} micro-eV (k_B T)")
 print("  A dimensionless ratio can match only one of these numbers; the paper matches the kelvin value by definition.")
 
-# look-elsewhere: how many simple zero-difference ratios fall near the measured value?
+# look-elsewhere: ratios of zero gaps, including a shared index between
+# numerator and denominator (the paper's (g3-g1)/(g3-g2) reuses g3).
+# Skip c == d, which makes the denominator zero.
 cands = []
-for a, b, cc, d in itertools.permutations(range(10), 4):
+for a, b, cc, d in itertools.product(range(10), repeat=4):
+    if cc == d:
+        continue
     val = (g[a] - g[b])/(g[cc] - g[d])
     if val > 0:
         cands.append(((a + 1, b + 1, cc + 1, d + 1), val))
 lo, hi = T0 - 2*0.00057, T0 + 2*0.00057
 hits = [(k, v) for k, v in cands if lo <= v <= hi]
-print(f"\nLook-elsewhere test: ratios (g_a - g_b)/(g_c - g_d) with distinct a,b,c,d in 1..10: {len(cands)} positive values")
+print(f"\nLook-elsewhere test: ratios (g_a - g_b)/(g_c - g_d) with a,b,c,d in 1..10 and c != d (a shared index is allowed): {len(cands)} positive values")
 print(f"  within 2 sigma of {T0} K: {len(hits)}")
 for k, v in hits[:10]:
     print("   ", k, mp.nstr(v, 10))
 
 dpaper = abs(float(ratio) - T0)
 near = [(k, v) for k, v in cands if abs(float(v) - T0) <= dpaper]
-print(f"  within the paper's own distance (|v - T0| <= {dpaper:.6f} K): {len(near)} of {len(cands)} (includes the paper's ratio (3,1,3,2))")
+paper_in = any(k == (3, 1, 3, 2) for k, _ in near)
+tag = "includes the paper's ratio (3,1,3,2)" if paper_in else "does not include the paper's ratio (3,1,3,2)"
+print(f"  within the paper's own distance (|v - T0| <= {dpaper:.6f} K): {len(near)} of {len(cands)} ({tag})")
 for k, v in near[:10]:
     print("   ", k, mp.nstr(v, 10))

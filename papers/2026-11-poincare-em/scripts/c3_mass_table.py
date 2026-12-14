@@ -78,9 +78,16 @@ mec2 = 0.51099895069; alpha = 1/137.035999177
 Estar = 120*mec2/(alpha*np.pi**2)
 print(f"E* = {Estar:.9f} MeV; theorem levels E_n = E* n/(n-1) for integer n >= 2 lie in ({Estar:.1f}, {2*Estar:.1f}] MeV")
 
+# Neutrino x is within about 1e-12 of -1, so 1 + 1/x must be formed before
+# the conversion to float. A float x cancels and invents a relative error near 1e-4.
+mec2_hp = sp.Float('0.51099895069', 40)
+inv_alpha_hp = sp.Float('137.035999177', 40)
+Estar_hp = 120*mec2_hp*inv_alpha_hp/sp.pi**2
+
 def Ex(x):
-    xv = float(sp.N(x.subs(CONST), 30))
-    return Estar*(1 + 1/xv), xv
+    xs = x.subs(CONST)
+    E = sp.N(Estar_hp*(1 + 1/xs), 50)
+    return float(E), float(sp.N(xs, 30))
 
 maxrel = 0.0; xs = []; deltas = []
 print("\nrow particle            x                      E(x) repro       printed      rel.diff    delta% vs comparison mass")
