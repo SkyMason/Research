@@ -1,0 +1,16 @@
+E* = 851.404967499694 MeV
+max relative difference 7.34e-07 on row 4 (e-), printed 0.510895
+0.510895 has 6 significant digits; the difference is inside that digit
+classes: rational 12, single-term 36, neutrino 3, two-term 1, square root 4, named constant 3, integer 1
+single-term powers: [-3, -2, -1, 1, 2, 3]
+distinct inputs: 57; rows with x < 0: 15 (rows 1-15)
+E_n/(E*) = n/(n-1): 2:2, 3:3/2, 4:4/3, 5:5/4, 6:6/5
+row 1 nu_e: 1.487180234581e-9 printed 1.487180000000e-9 rel 1.6e-07
+row 2 nu_mu: 9.040971699354e-9 printed 9.040972000000e-9 rel 3.3e-08
+row 3 nu_tau: 5.496251722836e-8 printed 5.496252000000e-8 rel 5.0e-08
+printed |delta| rows 4-60: median 0.0141% max 0.4531%
+menu x = (p/q) pi^k or -1-(p/q) pi^k, k = -3..3, coprime p,q <= N
+N =  10: menu 882; median |delta| real 0.32266%; fake 0.24269%; fake share within paper median 5.2%
+N =  30: menu 7770; median |delta| real 0.01612%; fake 0.02831%; fake share within paper median 34.1%
+N = 100: menu 85218; median |delta| real 0.00279%; fake 0.00264%; fake share within paper median 87.1%
+Mass table check passed.
